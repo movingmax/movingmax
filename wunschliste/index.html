@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Max' Wunschliste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, witzig, glasklar – so einfach, dass Oma und Opa es sofort checken
+   IDEA: ein Geschenkanhänger / Wunschzettel, den man abreißt und mitnimmt
+   PICTURE: großer lila Geschenkanhänger mit Schleife, daneben die 3 Schritte
+   COLOUR and TYPE: Moving-Max-Lila dominant, Weiß, Gold als Akzent; Barlow Condensed + Barlow wie die Hauptseite
+   LAYOUT: eine Spalte, große Knöpfe (min. 56px), Schritt für Schritt nach unten */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#140b24);--ink:light-dark(#1d1030,#f3ecff);
+  --muted:light-dark(#5c4d75,#b9a9d6);--lila:#6a2fd4;--lila-d:#4a1ca3;
+  --lila-soft:light-dark(#f1eaff,#24153f);--gold:#f2b632;--line:light-dark(#e3d8f7,#3a2860);
+  --card:light-dark(#ffffff,#1c1131);--ok:#1f8a4c;--gray:light-dark(#efedf2,#2a2238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{background:var(--lila);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(36px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,52px)}
+.hero p{font-size:19px;margin:14px 0 0;max-width:34ch;color:#efe6ff}
+.tag{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+.steps{list-style:none;margin:-34px auto 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.steps li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.steps b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1700;display:grid;place-items:center;font:700 22px 'Barlow Condensed',sans-serif}
+.steps span{font-size:17px;line-height:1.35}
+.band{padding:clamp(28px,4vw,48px) 0}
+h2{font-size:clamp(28px,4vw,36px);margin-bottom:8px}
+.lead{color:var(--muted);margin:0 0 20px}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tier{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--lila-soft);border:3px solid transparent;border-radius:20px;padding:18px 20px;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tier strong{font:600 30px 'Barlow Condensed',sans-serif;white-space:nowrap}
+.tier small{font-size:16px;color:var(--muted)}
+.tier:hover{border-color:var(--line)}
+.tier[aria-pressed=true]{background:var(--lila);color:#fff;border-color:var(--lila-d)}
+.tier[aria-pressed=true] small{color:#e6dbff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.list{display:grid;gap:14px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.item h3{font-size:23px}
+.price{font:600 20px 'Barlow Condensed',sans-serif;color:var(--lila);white-space:nowrap}
+:root[data-theme=dark] .price{color:#c6a8ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:#c6a8ff}}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:17px}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{font:600 18px Barlow,sans-serif;border-radius:14px;padding:14px 20px;min-height:56px;cursor:pointer;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-main{background:var(--lila);color:#fff;flex:1 1 220px}
+.btn-main:hover{background:var(--lila-d)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.item.taken{background:var(--gray);border-style:dashed}
+.item.taken h3,.item.taken .price{opacity:.55;text-decoration:line-through}
+.stamp{grid-column:1/-1;font-weight:800;color:var(--muted)}
+.item.mine{border:3px solid var(--ok);background:var(--card)}
+.item.mine h3,.item.mine .price{opacity:1;text-decoration:none}
+.item.mine .stamp{color:var(--ok)}
+.empty{padding:22px;border:2px dashed var(--line);border-radius:20px;color:var(--muted)}
+.note{font-size:15px;color:var(--muted);margin-top:22px}
+.banner{background:var(--gold);color:#2b1700;text-align:center;font-weight:800;padding:10px 16px;font-size:16px}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(520px,92vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,8,40,.6)}
+.dlg{padding:26px}
+.dlg h3{font-size:28px;margin-bottom:10px}
+.dlg .big{font:600 22px 'Barlow Condensed',sans-serif;color:var(--lila);margin:6px 0 16px}
+label{display:block;font-weight:800;margin-bottom:6px}
+input{font:inherit;font-size:18px;width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:56px}
+.hint{font-size:15px;color:var(--muted);margin:6px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{flex:1 1 180px}
+.err{color:#c62828;font-weight:800;margin:0 0 12px}
+footer{background:var(--lila);color:#efe6ff;padding:28px 0;font-size:16px}
+footer b{color:#fff}
+@media(max-width:600px){
+  .hero .wrap{grid-template-columns:1fr}.tag{max-width:200px;grid-row:1}
+  .steps{grid-template-columns:1fr;margin-top:-24px}
+  .tiers{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){.item{animation:pop .35s ease both}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="banner" id="demo" hidden>Vorschau – hier wird nichts gespeichert. Auf movingmax.cc funktioniert das Reservieren richtig.</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Max' Wunschliste für Weihnachten</h1>
+      <p>Schön, dass du mir was schenken willst! Hier siehst du, worüber ich mich wirklich freue – und niemand kauft aus Versehen dasselbe.</p>
+    </div>
+    <svg class="tag" viewBox="0 0 300 220" role="img" aria-label="Geschenkanhänger">
+      <path d="M60 30h200a20 20 0 0 1 20 20v120a20 20 0 0 1-20 20H60L10 110z" fill="#fff"/>
+      <path d="M60 30h200a20 20 0 0 1 20 20v120a20 20 0 0 1-20 20H60L10 110z" fill="none" stroke="#f2b632" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" transform="translate(150 110) scale(.9) translate(-150 -110)"/>
+      <circle cx="52" cy="110" r="12" fill="#6a2fd4" stroke="#f2b632" stroke-width="5"/>
+      <path d="M44 104C10 60 0 30 20 8M44 116C14 160 4 190 26 214" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/>
+      <text x="170" y="96" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="34" fill="#4a1ca3">Für Max</text>
+      <text x="170" y="138" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="19" fill="#6a2fd4">von: dir ♥</text>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <ol class="steps" aria-label="So funktioniert's">
+    <li><b>1</b><span><strong>Betrag wählen:</strong> Wie viel möchtest du ungefähr ausgeben?</span></li>
+    <li><b>2</b><span><strong>Geschenk aussuchen</strong> und auf den lila Knopf <strong>„Das schenke ich“</strong> tippen.</span></li>
+    <li><b>3</b><span><strong>Bestätigen – fertig!</strong> Danach ist es für alle anderen weg. Du musst es nur noch kaufen.</span></li>
+  </ol>
+</div>
+
+<main class="wrap">
+  <section class="band" id="schritt1">
+    <h2>1. Wie viel möchtest du ungefähr ausgeben?</h2>
+    <p class="lead">Tipp einfach auf einen Betrag.</p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section class="band" id="schritt2" hidden>
+    <h2 id="listTitle">2. Such dir ein Geschenk aus</h2>
+    <p class="lead">Gefällt dir etwas? Dann tipp auf <strong>„Das schenke ich“</strong>. Über „Im Shop ansehen“ kannst du es dir vorher genauer anschauen.</p>
+    <div class="list" id="list"></div>
+    <p class="note">Alle Preise sind ungefähre Preise (Stand November 2026) und können sich ändern. Wo du kaufst, ist egal.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Fragen?</b> Schreib mir einfach per WhatsApp oder ruf an. Und ganz ehrlich: Ich freu mich über jedes Geschenk – auch über eine Ausfahrt mit dir. 🙂
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form class="dlg" id="dlgForm" method="dialog">
+    <h3>Super, du schenkst Max:</h3>
+    <div class="big" id="dlgName"></div>
+    <label for="who">Dein Name (freiwillig)</label>
+    <input id="who" name="who" autocomplete="name" maxlength="60" placeholder="z. B. Oma Rosi">
+    <p class="hint">Dein Name wird auf der Seite nirgends angezeigt. Er hilft nur, falls es Fragen gibt.</p>
+    <p class="err" id="dlgErr" hidden></p>
+    <div class="row">
+      <button class="btn btn-main" id="dlgOk" value="ok">Ja, das schenke ich!</button>
+      <button class="btn btn-ghost" id="dlgCancel" value="cancel" formnovalidate>Abbrechen</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="done">
+  <div class="dlg">
+    <h3>Erledigt! 🎉</h3>
+    <p id="doneText"></p>
+    <p class="hint">Mach dir am besten kurz einen Screenshot, damit du es nicht vergisst. Falls du es dir anders überlegst: Auf diesem Gerät kannst du es wieder freigeben.</p>
+    <div class="row">
+      <a class="btn btn-main" id="doneShop" href="#" target="_blank" rel="noopener">Jetzt im Shop ansehen</a>
+      <button class="btn btn-ghost" id="doneClose">Schließen</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+// ===== HIER KANNST DU DIE GESCHENKE ÄNDERN =====
+// stufe: 1 = bis 50 €, 2 = 50–100 €, 3 = 100–300 €, 4 = über 300 €
+// id: einmalig, nur Kleinbuchstaben/Zahlen/Bindestriche – nicht mehr ändern, wenn schon jemand reserviert hat
+const g = (q) => 'https://geizhals.de/?fs=' + encodeURIComponent(q);
+const ikea = (q) => 'https://www.ikea.com/de/de/search/?q=' + encodeURIComponent(q);
+const GESCHENKE = [
+  {id:'ausfahrt', stufe:1, name:'Eine Ausfahrt mit mir + Kuchen danach', preis:'ca. 0–15 €', info:'Wir fahren eine Runde zusammen (gern auch locker), danach gibt\'s Kaffee und veganen Kuchen – du zahlst. 😄', link:''},
+  {id:'gummibaerchen', stufe:1, name:'Veganer Gummibärchen-Vorrat für die nächste Tour', preis:'ca. 10–25 €', info:'Mein Treibstoff auf langen Touren. Hauptsache vegan (ohne Gelatine).', link:g('vegane Fruchtgummi')},
+  {id:'wandregal', stufe:1, name:'Wandregal – ein einfaches Brett für die Wand', preis:'ca. 10–40 €', info:'Ein schlichtes Brett zum Aufhängen, z. B. IKEA LACK oder BERGSHULT mit Halterungen. Am liebsten ca. 80–110 cm breit.', link:ikea('Wandregal')},
+  {id:'mauspad', stufe:1, name:'Große Schreibtischunterlage in Lila', preis:'ca. 15–30 €', info:'Eine große Unterlage (XXL-Mauspad) für den Schreibtisch – gerne lila, das ist meine Farbe.', link:g('Schreibtischunterlage XXL lila')},
+  {id:'maus', stufe:2, name:'Kabellose Maus: Logitech MX Master 3S', preis:'ca. 80–110 €', info:'Sehr bequeme kabellose Maus, super zum Videoschneiden. (Gibt es auch zusammen mit Tastatur, siehe 100–300 €.)', link:g('Logitech MX Master 3S')},
+  {id:'boxen-mr4', stufe:2, name:'PC-Boxen: Edifier MR4', preis:'ca. 90–110 €', info:'Kleine Studio-Lautsprecher mit klarem, ehrlichem Klang – gut zum Schneiden und für Musik.', link:g('Edifier MR4')},
+  {id:'tastatur-maus', stufe:3, name:'Kabellose Tastatur + Maus: Logitech MX Keys S Combo', preis:'ca. 160–220 €', info:'Tastatur und Maus im Set, beides kabellos und aufladbar. Bitte mit deutschem Tastatur-Layout (QWERTZ).', link:g('Logitech MX Keys S Combo DE')},
+  {id:'boxen-r1280', stufe:3, name:'PC-Boxen: Edifier R1280DBs', preis:'ca. 110–125 €', info:'Etwas größere Regal-Lautsprecher mit mehr Bass, Bluetooth und Fernbedienung.', link:g('Edifier R1280DBs')},
+  {id:'hdd-intern', stufe:2, name:'Festplatte 2 TB zum Einbauen: Seagate BarraCuda', preis:'ca. 70–100 €', info:'Klassische Festplatte (HDD, 3,5 Zoll) für den PC – günstiger Speicher für fertige Videos und Backups. Hauptsache mindestens 2 TB.', link:g('Seagate BarraCuda 2TB 3,5')},
+  {id:'hdd-ironwolf', stufe:3, name:'Festplatte 4 TB zum Einbauen: Seagate IronWolf', preis:'ca. 195 €', info:'Robuste Festplatte (HDD, 3,5 Zoll) mit 4 TB – genug Platz für alle Videos und Backups.', link:'https://www.easy-tecs.de/4tb-seagate-ironwolf-st4000vn006-sata-hdd/sea0197'},
+  {id:'hdd-extern-wd', stufe:3, name:'Externe Festplatte 2 TB: WD Elements Portable', preis:'ca. 110–120 €', info:'Kleine externe Festplatte (HDD) mit USB – einfach anstecken, fertig. Für Backups meiner Videos.', link:g('WD Elements Portable 2TB USB-C')},
+  {id:'hdd-extern-seagate', stufe:3, name:'Externe Festplatte 2 TB: Seagate One Touch Portable', preis:'ca. 100–150 €', info:'Externe Festplatte (HDD) mit Passwortschutz – laut Test eine der schnellsten ihrer Art.', link:g('Seagate One Touch Portable HDD 2TB')},
+  {id:'ssd-extern', stufe:3, name:'Externe SSD 2 TB: Samsung T7 Shield', preis:'ca. 170–250 €', info:'Robuste Festplatte für unterwegs (stoß- und spritzwassergeschützt) – für meine Videos von den Touren.', link:g('Samsung T7 Shield 2TB')},
+  {id:'ssd-intern', stufe:3, name:'Interne SSD 2 TB: KIOXIA Exceria Plus G3', preis:'ca. 230 €', info:'Schnelle Festplatte zum Einbauen in den PC (M.2). Mindestens 2 TB brauche ich für den Videoschnitt.', link:g('KIOXIA Exceria Plus G3 2TB')},
+  {id:'monitor-27-samsung', stufe:2, name:'Monitor 27 Zoll: Samsung S27D304GAU', preis:'ca. 80 €', info:'Schlichter 27-Zoll-Monitor (Full HD, IPS, 100 Hz) mit HDMI-Kabel dabei. Gibt es z. B. bei OTTO.', link:'https://www.otto.de/p/samsung-s27d304gau-led-monitor-68-cm-27-1920-x-1080-px-full-hd-5-ms-reaktionszeit-100-hz-ips-led-1983559366/'},
+  {id:'monitor-34', stufe:3, name:'Großer Monitor 34 Zoll: Gigabyte GS34WQC', preis:'ca. 220–260 €', info:'Extra breiter, gebogener Bildschirm (Ultrawide) – richtig viel Platz für die Schnitt-Zeitleiste.', link:g('Gigabyte GS34WQC')},
+  {id:'stuhl-matchspel', stufe:3, name:'Gaming-Stuhl: IKEA MATCHSPEL', preis:'ca. 150 €', info:'Gaming-Stuhl mit Netzrücken, verstellbarer Nackenstütze und Armlehnen. Günstigste Stuhl-Option.', link:ikea('MATCHSPEL')},
+  {id:'stuhl-smartseat', stufe:3, name:'Ergonomischer Stuhl: Clouvou SmartSeat', preis:'ca. 200 €', info:'Atmungsaktiver Netzstuhl, gut für den Rücken – sieht aber nicht nach Büro aus.', link:g('Clouvou SmartSeat')},
+  {id:'stuhl-cleverseat', stufe:3, name:'Ergonomischer Stuhl: Clouvou CleverSeat', preis:'ca. 190–250 €', info:'Testsieger in seiner Preisklasse: Sitztiefe, Armlehnen, Kopfstütze – alles einstellbar. Mein Favorit.', link:g('Clouvou CleverSeat')},
+  {id:'tisch-e1pro', stufe:3, name:'Höhenverstellbares Tischgestell: FlexiSpot E1 Pro', preis:'ca. 130–200 €', info:'Nur das elektrische Gestell (ohne Platte) mit zwei Motoren – damit ich auch im Stehen schneiden kann.', link:g('FlexiSpot E1 Pro Tischgestell')},
+  {id:'waschmaschine', stufe:3, name:'Mini-Waschmaschine (Toplader, schmal)', preis:'ca. 150–260 €', info:'Eine kleine, schmale Waschmaschine, die man von oben befüllt (ca. 3–4,5 kg), z. B. von Costway oder HAVA.', link:g('Mini Waschmaschine Toplader vollautomatisch')},
+  {id:'schlafsofa', stufe:3, name:'Schlafsofa: IKEA ÄLVDALEN (3er-Bettsofa)', preis:'ca. 270–280 €', info:'Das 3er-Bettsofa von IKEA – lässt sich ganz einfach zum Doppelbett ausklappen und hat Stauraum unter der Sitzfläche.', link:ikea('ÄLVDALEN')},
+  {id:'drohne', stufe:4, name:'DJI Neo 2 – Fly More Combo (generalüberholt)', preis:'unter Neupreis', info:'Mein größter Wunsch: die Mini-Drohne im Fly More Combo mit 3 Akkus, Ladestation und Fernsteuerung. Direkt bei DJI generalüberholt: geprüft, mit Garantie und günstiger als neu (neu ca. 385–400 €).', link:'https://share.google/JVkvQPKh16UmxB4qB'},
+  {id:'ssd-990pro', stufe:4, name:'Interne SSD 2 TB: Samsung 990 Pro', preis:'ca. 290–400 €', info:'Eine der schnellsten Festplatten für den PC – die Premium-Variante für flüssigen Videoschnitt.', link:g('Samsung 990 Pro 2TB')},
+  {id:'tisch-e7', stufe:4, name:'Höhenverstellbares Tischgestell: FlexiSpot E7', preis:'ca. 270–400 €', info:'Das stabilere Premium-Gestell (ohne Platte) – wackelt auch mit zwei Monitoren kaum.', link:g('FlexiSpot E7 Tischgestell')},
+];
+const STUFEN = {1:'bis 50 €',2:'50–100 €',3:'100–300 €',4:'über 300 €'};
+const API = '/api/wunschliste';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let taken = new Set(), demo = false, stufe = null, current = null;
+let mine = {};
+try { mine = JSON.parse(localStorage.getItem('wl-mine') || '{}'); } catch (e) {}
+const saveMine = () => { try { localStorage.setItem('wl-mine', JSON.stringify(mine)); } catch (e) {} };
+const token = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
+
+async function api(method, body) {
+  const r = await fetch(API, {method, headers:{'content-type':'application/json'}, body: body ? JSON.stringify(body) : undefined, cache:'no-store'});
+  const data = await r.json().catch(() => ({}));
+  return {status:r.status, data};
+}
+async function load() {
+  try {
+    const {status, data} = await api('GET');
+    if (status !== 200 || !Array.isArray(data.claimed)) throw new Error('kein api');
+    taken = new Set(data.claimed);
+  } catch (e) { demo = true; $('#demo').hidden = false; }
+  for (const id of Object.keys(mine)) if (!taken.has(id) && !demo) delete mine[id];
+  saveMine(); renderTiers(); if (stufe) renderList();
+}
+
+function renderTiers() {
+  $('#tiers').innerHTML = Object.entries(STUFEN).map(([k, label]) => {
+    const frei = GESCHENKE.filter(x => x.stufe == k && !taken.has(x.id)).length;
+    return `<button class="tier" data-k="${k}" aria-pressed="${stufe == k}"><strong>${label}</strong><small>${frei} ${frei === 1 ? 'Geschenk' : 'Geschenke'} noch frei</small></button>`;
+  }).join('');
+}
+function renderList() {
+  const items = GESCHENKE.filter(x => x.stufe == stufe);
+  $('#listTitle').textContent = `2. Geschenke ${STUFEN[stufe]}`;
+  items.sort((a, b) => taken.has(a.id) - taken.has(b.id));
+  $('#list').innerHTML = items.length ? items.map(x => {
+    const t = taken.has(x.id), m = !!mine[x.id];
+    const shop = x.link ? `<a class="btn btn-ghost" href="${esc(x.link)}" target="_blank" rel="noopener">Im Shop ansehen</a>` : '';
+    let act;
+    if (m) act = `<div class="stamp">✓ Das schenkst du!</div><div class="actions">${shop}<button class="btn btn-ghost" data-undo="${esc(x.id)}">Doch nicht – wieder freigeben</button></div>`;
+    else if (t) act = `<div class="stamp">✓ Schon vergeben – jemand anderes schenkt das bereits.</div>`;
+    else act = `<div class="actions"><button class="btn btn-main" data-claim="${esc(x.id)}">Das schenke ich!</button>${shop}</div>`;
+    return `<article class="item${t ? ' taken' : ''}${m ? ' mine' : ''}"><h3>${esc(x.name)}</h3><div class="price">${esc(x.preis)}</div><p>${esc(x.info)}</p>${act}</article>`;
+  }).join('') : '<div class="empty">Hier ist gerade nichts drin.</div>';
+}
+
+$('#tiers').addEventListener('click', e => {
+  const b = e.target.closest('.tier'); if (!b) return;
+  stufe = +b.dataset.k; renderTiers(); renderList();
+  $('#schritt2').hidden = false;
+  $('#schritt2').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+$('#list').addEventListener('click', async e => {
+  const c = e.target.closest('[data-claim]'), u = e.target.closest('[data-undo]');
+  if (c) {
+    current = GESCHENKE.find(x => x.id === c.dataset.claim);
+    $('#dlgName').textContent = current.name; $('#dlgErr').hidden = true; $('#dlgOk').disabled = false;
+    $('#dlg').showModal();
+  }
+  if (u) {
+    const id = u.dataset.undo; u.disabled = true;
+    if (!demo) {
+      try { const {status} = await api('DELETE', {id, token: mine[id]}); if (status !== 200) throw 0; }
+      catch (err) { u.disabled = false; u.textContent = 'Hat nicht geklappt – nochmal tippen'; return; }
+    }
+    taken.delete(id); delete mine[id]; saveMine(); renderTiers(); renderList();
+  }
+});
+$('#dlgCancel').addEventListener('click', e => { e.preventDefault(); $('#dlg').close(); });
+$('#dlgForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!current) return;
+  const ok = $('#dlgOk'); ok.disabled = true; ok.textContent = 'Einen Moment …';
+  const t = token(), id = current.id;
+  try {
+    if (!demo) {
+      const {status} = await api('POST', {id, token: t, name: $('#who').value.trim()});
+      if (status === 409) { taken.add(id); renderTiers(); renderList(); throw new Error('Oh, das hat gerade eben schon jemand anderes reserviert. Such dir gern etwas anderes aus!'); }
+      if (status !== 200) throw new Error('Das hat leider nicht geklappt. Bitte prüf dein Internet und versuch es nochmal.');
+    }
+    taken.add(id); mine[id] = t; saveMine();
+    $('#dlg').close(); renderTiers(); renderList();
+    $('#doneText').innerHTML = `<strong>${esc(current.name)}</strong> ist jetzt für dich reserviert. Niemand anderes kann es mehr auswählen. Jetzt musst du es nur noch kaufen.`;
+    const shop = $('#doneShop'); shop.hidden = !current.link; shop.href = current.link || '#';
+    $('#done').showModal();
+  } catch (err) {
+    $('#dlgErr').textContent = err.message || 'Das hat leider nicht geklappt.'; $('#dlgErr').hidden = false;
+  } finally { ok.disabled = false; ok.textContent = 'Ja, das schenke ich!'; }
+});
+$('#doneClose').addEventListener('click', () => $('#done').close());
+load();
+setInterval(() => { if (!demo && !document.hidden && !$('#dlg').open) load(); }, 30000);
+}
+</script>
+</body>
+</html>
