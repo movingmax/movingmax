@@ -169,6 +169,7 @@ footer b{color:#fff}
 // stufe: 1 = bis 50 €, 2 = 50–100 €, 3 = 100–300 €, 4 = über 300 €
 // id: einmalig, nur Kleinbuchstaben/Zahlen/Bindestriche – nicht mehr ändern, wenn schon jemand reserviert hat
 const g = (q) => 'https://geizhals.de/?fs=' + encodeURIComponent(q);
+const amz = (q) => 'https://www.amazon.de/s?k=' + encodeURIComponent(q);
 const ikea = (q) => 'https://www.ikea.com/de/de/search/?q=' + encodeURIComponent(q);
 const GESCHENKE = [
   {id:'ausfahrt', stufe:1, name:'Eine Ausfahrt mit mir + Kuchen danach', preis:'ca. 0–15 €', info:'Wir fahren eine Runde zusammen (gern auch locker), danach gibt\'s Kaffee und veganen Kuchen – du zahlst. 😄', link:''},
@@ -181,6 +182,9 @@ const GESCHENKE = [
   {id:'monitor-34', stufe:3, name:'Großer Monitor 34 Zoll: Gigabyte GS34WQC', preis:'ca. 220–260 €', info:'Extra breiter, gebogener Bildschirm (Ultrawide) – richtig viel Platz für die Schnitt-Zeitleiste.', link:g('Gigabyte GS34WQC')},
   {id:'stuhl-cleverseat', stufe:3, name:'Ergonomischer Stuhl: Clouvou CleverSeat', preis:'ca. 190–250 €', info:'Testsieger in seiner Preisklasse: Sitztiefe, Armlehnen, Kopfstütze und Lordosenstütze – alles einstellbar.', link:g('Clouvou CleverSeat')},
   {id:'schlafsofa', stufe:3, name:'Schlafsofa: IKEA ÄLVDALEN (3er-Bettsofa)', preis:'ca. 270–280 €', info:'Das 3er-Bettsofa von IKEA – lässt sich ganz einfach zum Doppelbett ausklappen und hat Stauraum unter der Sitzfläche.', link:ikea('ÄLVDALEN')},
+  {id:'tastatur-maus-mk270', stufe:1, name:'Kabellose Tastatur + Maus: Logitech MK270', preis:'ca. 18 €', info:'Einfaches kabelloses Set aus Tastatur und Maus – reicht mir völlig. Bitte mit deutschem Layout (QWERTZ).', link:amz('Logitech MK270 Wireless Keyboard and Mouse Combo')},
+  {id:'tisch-vasagle', stufe:2, name:'Höhenverstellbares Tischgestell: VASAGLE (elektrisch)', preis:'ca. 70–90 €', info:'Elektrisches Tischgestell ohne Platte (z. B. Modell LSD021B01V2, schwarz) mit Memory-Funktion – damit ich auch im Stehen schneiden kann.', link:amz('VASAGLE höhenverstellbarer Schreibtisch elektrisch Tischgestell LSD021')},
+  {id:'waschmaschine-midea', stufe:4, name:'Waschmaschine 40 cm: Midea MF10ET60B (Toplader)', preis:'ca. 335 €', info:'Schmale Toplader-Waschmaschine (40 cm breit) mit 6 kg, 1200 Umdrehungen, Energieklasse A und AquaStop gegen Wasserschäden.', link:amz('Midea MF10ET60B Toplader')},
   {id:'drohne', stufe:4, name:'DJI Neo 2 – Fly More Combo (generalüberholt)', preis:'ca. 320 €', info:'Mein größter Wunsch: die Mini-Drohne im Fly More Combo mit 3 Akkus, Ladestation und Fernsteuerung. Direkt bei DJI generalüberholt: geprüft, mit Garantie und günstiger als neu (neu ca. 385–400 €, generalüberholt ca. 320 €).', link:'https://share.google/JVkvQPKh16UmxB4qB'},
 ];
 const STUFEN = {1:'bis 50 €',2:'50–100 €',3:'100–300 €',4:'über 300 €'};
