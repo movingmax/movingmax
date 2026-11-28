@@ -29,6 +29,12 @@ h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.08;text-
 .hero h1{font-size:clamp(36px,6vw,52px)}
 .hero p{font-size:19px;margin:14px 0 0;max-width:34ch;color:#efe6ff}
 .tag{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 14px 18px rgba(0,0,0,.25))}
+.hero-pic{margin:0;justify-self:center;width:100%;max-width:320px;position:relative}
+.hero-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 75%;border-radius:22px;border:5px solid #fff;box-shadow:0 18px 30px rgba(0,0,0,.3);transform:rotate(2deg)}
+.hero-pic figcaption{position:absolute;left:-14px;bottom:22px;background:#fff;color:var(--lila-d);font:700 22px 'Barlow Condensed',sans-serif;padding:8px 16px;border-radius:12px;border:3px dashed var(--gold);transform:rotate(-4deg)}
+.hero-pic figcaption span{display:block;font:600 14px Barlow,sans-serif;color:var(--lila)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
 .steps{list-style:none;margin:-34px auto 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
 .steps li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
 .steps b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1700;display:grid;place-items:center;font:700 22px 'Barlow Condensed',sans-serif}
@@ -79,7 +85,7 @@ input{font:inherit;font-size:18px;width:100%;padding:14px;border-radius:12px;bor
 footer{background:var(--lila);color:#efe6ff;padding:28px 0;font-size:16px}
 footer b{color:#fff}
 @media(max-width:600px){
-  .hero .wrap{grid-template-columns:1fr}.tag{max-width:200px;grid-row:1}
+  .hero .wrap{grid-template-columns:1fr}.hero-pic{max-width:230px;grid-row:1}
   .steps{grid-template-columns:1fr;margin-top:-24px}
   .tiers{grid-template-columns:1fr}
   .item{grid-template-columns:1fr}
@@ -96,14 +102,10 @@ footer b{color:#fff}
       <h1>Max' Wunschliste für Weihnachten</h1>
       <p>Schön, dass du mir was schenken willst! Hier siehst du, worüber ich mich wirklich freue – und niemand kauft aus Versehen dasselbe.</p>
     </div>
-    <svg class="tag" viewBox="0 0 300 220" role="img" aria-label="Geschenkanhänger">
-      <path d="M60 30h200a20 20 0 0 1 20 20v120a20 20 0 0 1-20 20H60L10 110z" fill="#fff"/>
-      <path d="M60 30h200a20 20 0 0 1 20 20v120a20 20 0 0 1-20 20H60L10 110z" fill="none" stroke="#f2b632" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" transform="translate(150 110) scale(.9) translate(-150 -110)"/>
-      <circle cx="52" cy="110" r="12" fill="#6a2fd4" stroke="#f2b632" stroke-width="5"/>
-      <path d="M44 104C10 60 0 30 20 8M44 116C14 160 4 190 26 214" fill="none" stroke="#f2b632" stroke-width="5" stroke-linecap="round"/>
-      <text x="170" y="96" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="34" fill="#4a1ca3">Für Max</text>
-      <text x="170" y="138" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="800" font-size="19" fill="#6a2fd4">von: dir ♥</text>
-    </svg>
+    <figure class="hero-pic">
+      <picture><source srcset="../img/istanbul.webp" type="image/webp"><img src="../img/istanbul.jpg" alt="Max mit seinem Rad vor der Blauen Moschee in Istanbul" width="1050" height="1400"></picture>
+      <figcaption>Für Max <span>von: dir ♥</span></figcaption>
+    </figure>
   </div>
 </header>
 
@@ -127,6 +129,14 @@ footer b{color:#fff}
     <p class="lead">Gefällt dir etwas? Dann tipp auf <strong>„Das schenke ich“</strong>. Über „Im Shop ansehen“ kannst du es dir vorher genauer anschauen.</p>
     <div class="list" id="list"></div>
     <p class="note">Alle Preise sind ungefähre Preise (Stand November 2026) und können sich ändern. Wo du kaufst, ist egal.</p>
+  </section>
+  <section class="band">
+    <h2>Danke, dass du mich unterstützt!</h2>
+    <p class="lead">Mit deinem Geschenk hilfst du mir bei meinen Videos und Touren – zum Beispiel einmal um Europa.</p>
+    <div class="pics">
+      <picture><source srcset="../img/amalfi.webp" type="image/webp"><img src="../img/amalfi.jpg" alt="Max auf dem Rad an der Amalfiküste" loading="lazy" width="1400" height="1050"></picture>
+      <picture><source srcset="../img/portrait.webp" type="image/webp"><img src="../img/portrait.jpg" alt="Max mit Helm auf Tour" loading="lazy" width="933" height="1400" style="object-position:50% 30%"></picture>
+    </div>
   </section>
 </main>
 
@@ -180,8 +190,7 @@ const GESCHENKE = [
   {id:'hdd-intern', stufe:2, name:'Festplatte 2 TB zum Einbauen: Seagate BarraCuda', preis:'ca. 70–100 €', info:'Klassische Festplatte (HDD, 3,5 Zoll) für den PC – günstiger Speicher für fertige Videos und Backups. Hauptsache mindestens 2 TB.', link:g('Seagate BarraCuda 2TB 3,5')},
   {id:'hdd-ironwolf', stufe:3, name:'Festplatte 4 TB zum Einbauen: Seagate IronWolf', preis:'ca. 195 €', info:'Robuste Festplatte (HDD, 3,5 Zoll) mit 4 TB – genug Platz für alle Videos und Backups.', link:'https://www.easy-tecs.de/4tb-seagate-ironwolf-st4000vn006-sata-hdd/sea0197'},
   {id:'monitor-27-samsung', stufe:2, name:'Monitor 27 Zoll: Samsung S27D304GAU', preis:'ca. 80 €', info:'Schlichter 27-Zoll-Monitor (Full HD, IPS, 100 Hz) mit HDMI-Kabel dabei. Gibt es z. B. bei OTTO.', link:'https://www.otto.de/p/samsung-s27d304gau-led-monitor-68-cm-27-1920-x-1080-px-full-hd-5-ms-reaktionszeit-100-hz-ips-led-1983559366/'},
-  {id:'monitor-34', stufe:3, name:'Großer Monitor 34 Zoll: Gigabyte GS34WQC', preis:'ca. 220–260 €', info:'Extra breiter, gebogener Bildschirm (Ultrawide) – richtig viel Platz für die Schnitt-Zeitleiste.', link:g('Gigabyte GS34WQC')},
-  {id:'tv-xiaomi-43', stufe:3, name:'Fernseher 43 Zoll: Xiaomi TV F 43 (2026)', preis:'ca. 260–280 €', info:'Größerer Bildschirm (4K) für ganz oben über meine Monitore – da läuft dann das Video. Mit Fire TV, Netflix, Prime Video und AirPlay.', link:amz('Xiaomi TV F 43 2026 4K Fire TV')},
+  {id:'tv-xiaomi-43', stufe:3, name:'Fernseher 43 Zoll: Xiaomi TV F 43 (2026)', preis:'ca. 260–280 €', info:'Kommt ganz oben über meine zwei 27-Zoll-Monitore: Beim Schneiden läuft da das Video groß als Vorschau, während ich unten an der Zeitleiste arbeite. 4K, damit es auch aus der Nähe scharf ist.', link:amz('Xiaomi TV F 43 2026 4K Fire TV')},
   {id:'stuhl-corsair', stufe:3, name:'Gaming-Stuhl: Corsair TC100 Relaxed', preis:'ca. 180–220 €', info:'Gaming-Stuhl im Racing-Look mit dicker Polsterung, breitem Sitz, Lenden- und Nackenkissen und verstellbaren Armlehnen. Sieht cool aus und ist trotzdem gut für den Rücken.', link:g('Corsair TC100 Relaxed')},
   {id:'schlafsofa', stufe:3, name:'Schlafsofa: IKEA ÄLVDALEN (3er-Bettsofa)', preis:'ca. 270–280 €', info:'Das 3er-Bettsofa von IKEA – lässt sich ganz einfach zum Doppelbett ausklappen und hat Stauraum unter der Sitzfläche.', link:ikea('ÄLVDALEN')},
   {id:'tastatur-maus-mk270', stufe:1, name:'Kabellose Tastatur + Maus: Logitech MK270', preis:'ca. 18 €', info:'Einfaches kabelloses Set aus Tastatur und Maus – reicht mir völlig. Bitte mit deutschem Layout (QWERTZ).', link:amz('Logitech MK270 Wireless Keyboard and Mouse Combo')},
@@ -189,6 +198,7 @@ const GESCHENKE = [
   {id:'tisch-vasagle', stufe:2, name:'Höhenverstellbares Tischgestell: VASAGLE (elektrisch)', preis:'ca. 70–90 €', info:'Elektrisches Tischgestell ohne Platte (z. B. Modell LSD021B01V2, schwarz) mit Memory-Funktion – damit ich auch im Stehen schneiden kann.', link:amz('VASAGLE höhenverstellbarer Schreibtisch elektrisch Tischgestell LSD021')},
   {id:'waschmaschine-midea', stufe:4, name:'Waschmaschine 40 cm: Midea MF10ET60B (Toplader)', preis:'ca. 335 €', info:'Schmale Toplader-Waschmaschine (40 cm breit) mit 6 kg, 1200 Umdrehungen, Energieklasse A und AquaStop gegen Wasserschäden.', link:amz('Midea MF10ET60B Toplader')},
   {id:'drohne', stufe:4, name:'DJI Neo 2 – Fly More Combo (generalüberholt)', preis:'ca. 320 €', info:'Mein größter Wunsch: die Mini-Drohne im Fly More Combo mit 3 Akkus, Ladestation und Fernsteuerung. Direkt bei DJI generalüberholt: geprüft, mit Garantie und günstiger als neu (neu ca. 385–400 €, generalüberholt ca. 320 €).', link:'https://share.google/JVkvQPKh16UmxB4qB'},
+  {id:'rahmen-seraph', stufe:4, name:'Der Traum: Carbon-Rennradrahmen in Lila (Seraph YS3083-1)', preis:'ca. 730 US-$', info:'Steht hier eher zum Spaß drin 😄 Falls du aber im Lotto gewonnen hast: superleichter Carbon-Rahmen für Scheibenbremsen in schimmerndem Lila, mit Lenker. Bestell-Infos: Größe 54, Vorbau 100 mm, Lenker 400 mm, Setback-Sattelstütze.', link:'https://www.seraphbikes.com/ys3083-1-paint-tt-x68-new-udh-hanger-superlight-disc-road-bike-frame-t47-bottom-bracket-max-tire-700x32c-p7526719.html'},
 ];
 const STUFEN = {1:'bis 50 €',2:'50–100 €',3:'100–300 €',4:'über 300 €'};
 const API = '/api/wunschliste';
