@@ -188,7 +188,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
   <div class="card">
     <div class="label" id="bLabel"></div>
     <h1 id="bTitle"></h1>
-    <p class="tiny" id="bPrize"></p>
     <form id="bForm" hidden novalidate>
       <label class="sr" for="bName" id="bNameLbl"></label>
       <input id="bName" name="name" type="text" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
@@ -1130,7 +1129,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
   function uuid() { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); return "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, function () { return Math.floor(Math.random() * 16).toString(16); }); }
   $("btnBoard1").textContent = T.board; $("btnBoard2").textContent = T.board; $("bLabel").textContent = T.boardSub; $("bTitle").textContent = T.board;
   $("bClose").textContent = T.close; $("bNameLbl").textContent = T.yourName; $("bName").placeholder = "@" + (EN ? "yourname" : "deinname"); $("bNote").textContent = T.nameNote;
-  $("bPrize").textContent = T.prize + " "; (function () { var a = document.createElement("a"); a.href = "datenschutz.html#gewinnspiel"; a.textContent = T.prizeTerms; a.style.color = "inherit"; $("bPrize").appendChild(a); })();
   function clock(t) { t = Math.round(t); var m = Math.floor(t / 60), sec = t % 60; return m + ":" + (sec < 10 ? "0" : "") + sec; }
   function showBoard(data) {
     var ol = $("bList"); ol.textContent = ""; $("bMsg").hidden = true;
