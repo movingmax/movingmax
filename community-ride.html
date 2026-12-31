@@ -172,13 +172,28 @@ label.opt small { color: var(--muted); font-size: .85rem; }
 .meme-num { display: inline-flex; align-items: center; gap: 2.4cqw; font-weight: 700; font-size: 7cqw; line-height: 1; white-space: nowrap; letter-spacing: .01em; }
 .meme-num svg { width: 6.6cqw; height: 6.6cqw; flex: none; }
 @media (prefers-reduced-motion: reduce) { .meme { transition: none; } }
+.nav-r { display: flex; gap: 8px; align-items: center; }
+.eyes { white-space: nowrap; }
+@media (max-width: 480px) { .eyes span { display: none; } .logo { font-size: 1.25rem; } }
+/* Große Schrift für alle ohne Brille */
+html.gross { font-size: 125%; }
+html.gross body { font-size: 1.25rem; line-height: 1.7; }
+html.gross { --muted: #1d1628; --line: #b9a6e6; }
+html.gross .small, html.gross .stat span, html.gross .card ul, html.gross .note { font-size: 1.05rem; }
+html.gross .stat::after, html.gross .hero { background-image: none; }
+html.gross .eyes { background: var(--accent); color: #fff; }
+html.gross header .logo { font-size: 20px; }
+html.gross header .btn { font-size: 14px; padding: 8px 12px; }
+html.gross .nav { height: 60px; }
+html.gross h1 { font-size: clamp(36px, 10.5vw, 74px); }
+html.gross a:not(.btn):not(.meme) { text-decoration-thickness: 2px; }
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="index.html">Moving <span>Max</span></a><a class="btn ghost" href="index.html#projekte">Zur Startseite</a></div></header>
+<header><div class="wrap nav"><a class="logo" href="index.html">Moving <span>Max</span></a><div class="nav-r"><button class="btn ghost eyes" id="eyes" type="button" aria-pressed="false" title="Größere Schrift">👓 <span>Brille vergessen?</span></button><a class="btn ghost" href="index.html#projekte">Startseite</a></div></div></header>
 
 <main>
   <div class="hero">
@@ -321,6 +336,15 @@ footer a { color: var(--muted); }
 
 <footer><div class="wrap"><span>© 2026 Max Reischl · Moving Max</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div></footer>
 
+<script>
+// Brille vergessen? Schaltet große Schrift mit mehr Kontrast an und merkt sich die Wahl
+(function () {
+  var b = document.getElementById("eyes"), h = document.documentElement, K = "mm-gross";
+  function set(on) { h.classList.toggle("gross", on); b.setAttribute("aria-pressed", on); b.title = on ? "Normale Schrift" : "Größere Schrift"; try { localStorage.setItem(K, on ? "1" : ""); } catch (e) {} }
+  try { if (localStorage.getItem(K)) set(true); } catch (e) {}
+  b.addEventListener("click", function () { set(!h.classList.contains("gross")); });
+})();
+</script>
 <script>
 // Abstimmung: Stand laden, eigene Wahl im Browser merken, Änderungen an den Server schicken
 (function () {
