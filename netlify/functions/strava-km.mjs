@@ -3,6 +3,7 @@
 // /api/strava-foto liefert dieses Foto über die eigene Seite aus, damit Besucher keine Verbindung zu Strava aufbauen.
 // Einmalig verbinden: movingmax.cc/api/strava-verbinden aufrufen (nur das Konto STRAVA_ATHLETE_ID wird angenommen).
 // Nötige Umgebungsvariablen bei Netlify: STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET.
+// /api/community-fotos liefert die Fotos der drei Community-Ride-Fahrten 2026 (nur diese IDs) über die eigene Seite aus.
 // Optional: STRAVA_ATHLETE_ID, TOUR_START (JJJJ-MM-TT), STRAVA_OFFSET_KM (Korrektur, falls Strava abweicht).
 import { getStore } from "@netlify/blobs";
 
@@ -66,6 +67,30 @@ async function refresh(store) {
   return data;
 }
 
+// Community Ride 2026: Tag 1 Regensburg–Bregenz, Tag 2 Alpen, Tag 3 Giro-Finale
+const CR = ["18612459936", "18628380710", "18634707036"];
+const WEEK = 7 * 24 * 3600 * 1000;
+async function accessToken(store) {
+  const saved = await store.get("token", { type: "json" });
+  if (!saved) throw new Error("nicht verbunden");
+  const t = await token({ grant_type: "refresh_token", refresh_token: saved.refresh_token });
+  if (t.refresh_token !== saved.refresh_token) await store.setJSON("token", { refresh_token: t.refresh_token });
+  return t.access_token;
+}
+async function crPhotos(store) {
+  let c = await store.get("cr-fotos", { type: "json" });
+  if (c && Date.now() - c.at < WEEK) return c;
+  const at = await accessToken(store), list = {};
+  for (const id of CR) {
+    const r = await fetch(`https://www.strava.com/api/v3/activities/${id}/photos?size=1200&photo_sources=true`, { headers: { Authorization: "Bearer " + at } });
+    const arr = r.ok ? await r.json() : [];
+    list[id] = (Array.isArray(arr) ? arr : []).map((x) => x && x.urls && (x.urls["1200"] || Object.values(x.urls).pop())).filter(Boolean);
+  }
+  c = { list, at: Date.now() };
+  await store.setJSON("cr-fotos", c);
+  return c;
+}
+
 const out = (data) => Response.json(data ? { km: data.km, hm: data.hm, last: data.last, at: data.at, now: data.now || null, photo: data.photo ? { v: data.photo.v, name: data.photo.name, date: data.photo.date } : null } : { km: null }, { headers: { "Cache-Control": "public, max-age=600", "Netlify-CDN-Cache-Control": "public, s-maxage=900" } });
 
 export default async (req) => {
@@ -82,6 +107,17 @@ export default async (req) => {
       return new Response("Strava ist verbunden. Aktuell: " + data.km + " km aus " + data.rides + " Fahrten seit Tourstart.", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     } catch (e) { return new Response("Verbinden hat nicht geklappt: " + e.message, { status: 502 }); }
   }
+  if (url.pathname.endsWith("/community-fotos")) {
+    try {
+      const c = await crPhotos(store), id = url.searchParams.get("a"), i = Number(url.searchParams.get("i"));
+      if (!id) return Response.json(Object.fromEntries(CR.map((k) => [k, (c.list[k] || []).length])), { headers: { "Cache-Control": "public, max-age=3600" } });
+      const src = CR.includes(id) && Number.isInteger(i) && (c.list[id] || [])[i];
+      if (!src) return new Response("Kein Foto", { status: 404 });
+      const r = await fetch(src);
+      if (!r.ok) return new Response("Foto nicht erreichbar", { status: 502 });
+      return new Response(r.body, { headers: { "Content-Type": r.headers.get("Content-Type") || "image/jpeg", "Cache-Control": "public, max-age=86400", "Netlify-CDN-Cache-Control": "public, s-maxage=604800" } });
+    } catch (e) { return new Response("Fotos nicht erreichbar", { status: 502 }); }
+  }
   let data = await store.get("km", { type: "json" });
   if (!data || data.from !== START() || !("photo" in data) || Date.now() - data.at > MAX_AGE) { try { data = (await refresh(store)) || data; } catch (e) { /* alter Stand bleibt */ } }
   if (url.pathname.endsWith("/strava-foto")) {
@@ -95,4 +131,4 @@ export default async (req) => {
   return out(data);
 };
 
-export const config = { path: ["/api/strava-km", "/api/strava-verbinden", "/api/strava-foto"] };
+export const config = { path: ["/api/strava-km", "/api/strava-verbinden", "/api/strava-foto", "/api/community-fotos"] };

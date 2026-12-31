@@ -151,6 +151,17 @@ label.opt small { color: var(--muted); font-size: .85rem; }
 .legend div { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
 .legend i { width: 34px; height: 0; border-top: 4px solid var(--accent); border-radius: 2px; flex: none; }
 .legend i.dash { border-top: 4px dotted #b48af5; }
+.link { color: var(--accent); font-weight: 600; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 24px; }
+.gallery[hidden] { display: none; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--surface); }
+.meme-wrap { padding: 40px 0; border-top: 0; }
+.meme { display: grid; justify-items: center; gap: 10px; text-align: center; text-decoration: none; background: var(--accent); color: #fff; border-radius: 10px; padding: 40px 24px; transform: rotate(-1deg); box-shadow: 0 10px 30px rgba(122,53,232,.25); transition: transform .2s; }
+.meme:hover { transform: rotate(0deg) scale(1.01); }
+.meme-top { font-size: 1.05rem; opacity: .9; }
+.meme-big { font: 900 clamp(2.6rem, 10vw, 5rem)/1 Impact, "Arial Black", var(--font-display); text-transform: uppercase; letter-spacing: .01em; -webkit-text-stroke: 2px #1d1628; paint-order: stroke fill; text-shadow: 3px 3px 0 #1d1628; }
+.meme-btn { margin-top: 8px; background: #fff; color: var(--accent); font-weight: 700; padding: 10px 18px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .meme { transition: none; } }
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 footer a { color: var(--muted); }
@@ -176,7 +187,7 @@ footer a { color: var(--muted); }
           <a class="btn" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener">In die WhatsApp-Gruppe</a>
           <a class="btn ghost" href="#ablauf">Der Plan</a>
         </div>
-        <p class="note"><strong>Noch in Planung.</strong> Ich will erst wissen, wie viele Bock haben. Komm unverbindlich in die WhatsApp-Gruppe, dort bekommst du alle Infos zu Ablauf, Unterkünften und Kosten als Erstes.</p>
+        <p class="note"><strong>Der Start am 21. Mai steht zu 100 % fest.</strong> Den Rest plane ich gerade. Komm unverbindlich in die WhatsApp-Gruppe, dort bekommst du alle Infos zu Ablauf, Unterkünften und Kosten als Erstes.</p>
       </div>
       <img class="hero-pic" src="img/amalfi.webp" alt="Max auf dem Rad über Positano an der Amalfiküste">
     </div>
@@ -203,7 +214,10 @@ footer a { color: var(--muted); }
         <div class="card">
           <span class="status">21. bis 23. Mai</span>
           <h3>Bis Monza</h3>
-          <p class="muted">Über die Alpen mit Bergwertung bis nach Monza zum Giro-Zeitfahren. Danach geht’s für dich auf eigene Faust heim.</p>
+          <p class="muted">Über die Alpen mit Bergwertung bis nach Monza zum Giro-Zeitfahren.</p>
+          <ul>
+            <li>Rückfahrt: Ich organisiere gerade einen sehr günstigen Shuttle zurück</li>
+          </ul>
           <div class="poll" data-v="monza" hidden><button type="button" class="vote" aria-pressed="false">Da wäre ich dabei</button><div class="tally"><i></i></div><span class="muted small" aria-live="polite"></span></div>
         </div>
         <div class="card hl">
@@ -257,6 +271,32 @@ footer a { color: var(--muted); }
           <div class="what"><h3>Mit dem Rad heim</h3><p class="muted">Über Bozen, den Brenner, Innsbruck und München zurück nach Regensburg. Etwa 120 bis 165 km am Tag, Ein- und Ausstieg unterwegs möglich.</p></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="2026">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">Rückblick</div>
+        <h2>2026 sind wir’s schon gefahren</h2>
+        <p class="muted">Letztes Jahr bin ich die Strecke mit einer kleinen Truppe schon einmal gefahren, zum Giro-Finale nach Mailand. War mega geil, deshalb machen wir’s 2027 größer.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="status">Tag 1 · 22. Mai 2026</span><h3>Regensburg → Bregenz</h3><p class="muted">295 km und 2.581 Höhenmeter an einem Tag, Start um 6 Uhr morgens.</p><a class="link" href="https://www.strava.com/activities/18612459936" target="_blank" rel="noopener">Auf Strava ansehen</a></div>
+        <div class="card"><span class="status">Tag 2 · 23. Mai 2026</span><h3>Über die Alpen</h3><p class="muted">226 km und 2.718 Höhenmeter vom Rheintal über die Alpen bis an den Comer See.</p><a class="link" href="https://www.strava.com/activities/18628380710" target="_blank" rel="noopener">Auf Strava ansehen</a></div>
+        <div class="card"><span class="status">Tag 3 · 24. Mai 2026</span><h3>Giro-Finale</h3><p class="muted">Die letzten 63 km und dann live dabei beim Finale des Giro d’Italia.</p><a class="link" href="https://www.strava.com/activities/18634707036" target="_blank" rel="noopener">Auf Strava ansehen</a></div>
+      </div>
+      <div class="gallery" id="gallery" hidden></div>
+    </div>
+  </section>
+
+  <section class="meme-wrap">
+    <div class="wrap">
+      <a class="meme" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener">
+        <span class="meme-top">Du, wenn alle schon beim Community Ride dabei sind:</span>
+        <span class="meme-big">Komm in die Gruppe!</span>
+        <span class="meme-btn">Jetzt beitreten →</span>
+      </a>
     </div>
   </section>
 
@@ -316,6 +356,25 @@ footer a { color: var(--muted); }
         .then(function () { busy = false; });
     });
   });
+})();
+</script>
+<script>
+// Fotos vom Community Ride 2026 aus Strava, über die eigene Seite geladen
+(function () {
+  var box = document.getElementById("gallery");
+  if (!window.fetch || /localhost|127\.0\.0\.1|^$/.test(location.hostname)) return;
+  fetch("/api/community-fotos").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (c) {
+    var n = 0;
+    Object.keys(c).forEach(function (id) {
+      for (var i = 0; i < c[id] && n < 9; i++, n++) {
+        var img = document.createElement("img");
+        img.src = "/api/community-fotos?a=" + id + "&i=" + i; img.alt = "Foto vom Community Ride 2026"; img.loading = "lazy";
+        img.onerror = function () { this.remove(); };
+        box.appendChild(img);
+      }
+    });
+    if (n) box.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 
