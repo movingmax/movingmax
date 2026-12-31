@@ -7,7 +7,7 @@ rm -rf dist && mkdir -p dist/fonts dist/vendor
 cp -r index.html partner.html community-ride.html spiel.html impressum.html datenschutz.html robots.txt sitemap.xml img downloads en wunschliste dist/
 
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-GF='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap'
+GF='https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap'
 if curl -fsSL -A "$UA" "$GF" -o dist/fonts/fonts.css; then
   ok=1; i=0
   for url in $(grep -o 'https://fonts.gstatic.com/[^)]*' dist/fonts/fonts.css | sort -u); do

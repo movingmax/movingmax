@@ -12,7 +12,7 @@
 <meta property="og:description" content="Drei Tage, ein Pass, eine Bergwertung und der Giro am Ende. Fahr mit.">
 <meta property="og:image" content="https://movingmax.cc/img/amalfi.jpg">
 <meta name="theme-color" content="#ffffff">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Test: helles Design, Weiß und Lila */
@@ -54,17 +54,24 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
 .hero .lead { font-size: 1.15rem; color: var(--muted); margin-top: 18px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-pic { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; max-height: 70vh; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-.stats div { padding: 14px 16px; border-left: 1px solid var(--line); }
-.stats div:first-child { border-left: 0; }
-.stats b { color: var(--accent); display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.stats span { color: var(--muted); font-size: .85rem; }
-@media (max-width: 480px) { .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(3) { border-left: 0; } .stats div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; max-width: 560px; }
+.stat { position: relative; overflow: hidden; display: grid; align-content: start; gap: 2px; padding: 16px 16px 18px; border-radius: 10px; color: #fff;
+  background: linear-gradient(145deg, #8b4dff, #5a1fc4); box-shadow: 0 8px 22px rgba(90,31,196,.25); }
+.stat::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-55deg, rgba(255,255,255,.07) 0 10px, transparent 10px 22px); pointer-events: none; }
+.stat svg { width: 22px; height: 22px; fill: none; stroke: rgba(255,255,255,.85); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; margin-bottom: 6px; }
+.stat b { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 2.9rem); line-height: .95; font-variant-numeric: tabular-nums; }
+.stat small { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.stat span { font-size: .85rem; line-height: 1.3; opacity: .9; margin-top: 4px; }
+.stat:nth-child(2) { background: linear-gradient(145deg, #7a35e8, #3f1595); }
+.stat:nth-child(3) { background: linear-gradient(145deg, #1d1628, #4a2391); }
+.stat:nth-child(4) { background: linear-gradient(145deg, #a06bff, #6c2ee0); }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .facts span { font-size: .85rem; border: 1px solid var(--line); border-radius: 3px; padding: 4px 10px; color: var(--muted); }
 .note { margin-top: 22px; border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--surface); border-radius: 0 4px 4px 0; font-size: .95rem; color: var(--muted); }
 .note strong { color: var(--text); }
-@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .hero-pic, .hero-meme { order: -1; } }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .hero-media { order: -1; } }
+.hero-media { position: relative; padding-top: 14%; }
+.cr-logo { position: absolute; z-index: 2; top: 0; left: 50%; width: 78%; transform: translateX(-50%) rotate(-3deg); pointer-events: none; }
 .hero-meme { width: 100%; max-width: none; transform: rotate(-1.5deg); }
 .hero-meme:hover { transform: rotate(0) scale(1.01); }
 
@@ -181,10 +188,10 @@ footer a { color: var(--muted); }
         <h1>Regensburg <em>→</em> Giro</h1>
         <p class="lead">Gemeinsam an den Bodensee, über die Alpen zum Giro d’Italia nach Monza, live an der Königsetappe am Mortirolo und mit dem Rad über Brenner und Innsbruck wieder heim.</p>
         <div class="stats">
-          <div><b>589</b><span>km Hinweg</span></div>
-          <div><b>5.445</b><span>Höhenmeter</span></div>
-          <div><b>2.114</b><span>m am Splügenpass</span></div>
-          <div><b>9</b><span>Tage die ganze Runde</span></div>
+          <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h4l6 16M12 7v2m0 3v2m0 3v2"/></svg><b data-n="589">589</b><small>km</small><span>Regensburg bis Mailand</span></div>
+          <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 7-11 4 6 3-4 6 9z"/></svg><b data-n="5445">5.445</b><small>hm</small><span>Höhenmeter hin</span></div>
+          <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 3.5L16 11H5"/></svg><b data-n="2114">2.114</b><small>m</small><span>Splügenpass mit Bergwertung</span></div>
+          <div class="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4m6-4v4"/></svg><b data-n="9">9</b><small>Tage</small><span>die ganze Runde</span></div>
         </div>
         <div class="actions">
           <a class="btn" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener">In die WhatsApp-Gruppe</a>
@@ -192,13 +199,13 @@ footer a { color: var(--muted); }
         </div>
         <p class="note"><strong>Der Start am 21. Mai steht zu 100 % fest.</strong> Den Rest plane ich gerade. Komm unverbindlich in die WhatsApp-Gruppe, dort bekommst du alle Infos zu Ablauf, Unterkünften und Kosten als Erstes.</p>
       </div>
-      <a class="meme hero-meme" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener" aria-label="Komm in die WhatsApp-Gruppe">
+      <div class="hero-media"><svg class="cr-logo" viewBox="-30 -10 1010 360" role="img" aria-label="Community Ride Giro d’Italia"><defs><filter id="crsh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2a1250" flood-opacity=".35"/></filter></defs><g fill="none" stroke-width="120" stroke-linejoin="round" stroke-linecap="round" filter="url(#crsh)"><path d="M190 132V102A64.0 62 0 0 0 62 102V165" stroke="#fff"/><path d="M62 165V228A64.0 62 0 0 0 190 228V191H124" stroke="#fff"/></g><text x="238" y="150" font-family="Anton, Impact, sans-serif" font-size="138" textLength="700" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round" filter="url(#crsh)">OMMUNITY RIDE</text><text x="238" y="316" font-family="Anton, Impact, sans-serif" font-size="138" textLength="600" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round" filter="url(#crsh)">IRO D’ITALIA</text><g fill="none" stroke-width="78" stroke-linejoin="round" stroke-linecap="round" ><path d="M190 132V102A64.0 62 0 0 0 62 102V165" stroke="#1d1628"/><path d="M62 165V228A64.0 62 0 0 0 190 228V191H124" stroke="#1d1628"/></g><text x="238" y="150" font-family="Anton, Impact, sans-serif" font-size="138" textLength="700" lengthAdjust="spacingAndGlyphs" fill="#1d1628" stroke="#1d1628" stroke-width="16" stroke-linejoin="round" >OMMUNITY RIDE</text><text x="238" y="316" font-family="Anton, Impact, sans-serif" font-size="138" textLength="600" lengthAdjust="spacingAndGlyphs" fill="#1d1628" stroke="#1d1628" stroke-width="16" stroke-linejoin="round" >IRO D’ITALIA</text><g fill="none" stroke-width="56" stroke-linejoin="round" stroke-linecap="butt" ><path d="M190 132V102A64.0 62 0 0 0 62 102V165" stroke="#009A4E"/><path d="M62 165V228A64.0 62 0 0 0 190 228V191H124" stroke="#D8232E"/></g><text x="238" y="150" font-family="Anton, Impact, sans-serif" font-size="138" textLength="700" lengthAdjust="spacingAndGlyphs" fill="#009A4E" stroke="#009A4E" stroke-width="0" stroke-linejoin="round" >OMMUNITY RIDE</text><text x="238" y="316" font-family="Anton, Impact, sans-serif" font-size="138" textLength="600" lengthAdjust="spacingAndGlyphs" fill="#D8232E" stroke="#D8232E" stroke-width="0" stroke-linejoin="round" >IRO D’ITALIA</text><rect x="34" y="158" width="56" height="14" fill="#fff"/></svg><a class="meme hero-meme" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener" aria-label="Komm in die WhatsApp-Gruppe">
         <img src="img/istanbul.webp" alt="Max jubelt mit ausgebreiteten Armen">
         <span class="meme-bar">
           <span class="meme-line">Zum Mitmachen schreib mir "ICH WILL DAS" bei WhatsApp:</span>
           <span class="meme-num"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#25d366"/><path fill="#fff" d="M11.6 8.8c-.4 0-1 .1-1.5.7-.5.5-1.8 1.8-1.8 4.4s1.9 5.1 2.1 5.4c.3.4 3.6 5.8 8.9 7.9 4.4 1.7 5.3 1.4 6.3 1.3s3.1-1.3 3.5-2.5.4-2.3.3-2.5c-.1-.2-.5-.4-1-.6l-3.4-1.7c-.5-.2-.8-.3-1.2.2l-1.6 2c-.3.3-.6.4-1.1.1-.5-.2-2.1-.8-4-2.5-1.5-1.3-2.5-2.9-2.8-3.4-.3-.5 0-.8.2-1l.8-.9c.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9l-1.5-3.7c-.4-.9-.8-.9-1.2-.9z"/></svg>+49 167 67 67 67 67</span>
         </span>
-      </a>
+      </a></div>
     </div>
   </div>
 
@@ -355,6 +362,22 @@ footer a { color: var(--muted); }
         .then(function () { busy = false; });
     });
   });
+})();
+</script>
+<script>
+// Zahlen zählen beim ersten Sichtbarwerden hoch
+(function () {
+  var els = document.querySelectorAll(".stat b[data-n]");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var el = e.target, end = +el.dataset.n, t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 1100); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+    });
+  }, { threshold: .6 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script>
