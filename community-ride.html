@@ -11,15 +11,16 @@
 <meta property="og:title" content="Community Ride 2027 · Regensburg → Giro d’Italia">
 <meta property="og:description" content="Drei Tage, ein Pass, eine Bergwertung und der Giro am Ende. Fahr mit.">
 <meta property="og:image" content="https://movingmax.cc/img/amalfi.jpg">
-<meta name="theme-color" content="#121019">
+<meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #121019; --surface: #1b1824; --line: #2c2839; --text: #eef1f4; --muted: #a6a1b6;
-  --accent: #a35bff; --accent-strong: #8440f0;
+  /* Test: helles Design, Weiß und Lila */
+  --bg: #ffffff; --surface: #f6f1ff; --line: #e6dcf7; --text: #1d1628; --muted: #5f5873;
+  --accent: #7a35e8; --accent-strong: #7a35e8; --accent-soft: #efe6ff;
   --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
@@ -28,7 +29,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 img { max-width: 100%; display: block; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
-h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+h1 { font-size: clamp(2.6rem, 11vw, 5.6rem); overflow-wrap: anywhere; }
+.hero-grid > div { min-width: 0; }
 h1 em { font-style: normal; color: var(--accent); }
 h2 { font-size: clamp(2rem, 5.5vw, 3rem); }
 h3 { font-size: 1.45rem; }
@@ -37,25 +39,25 @@ p { margin: 0; max-width: 62ch; }
 .muted { color: var(--muted); }
 .small { font-size: 0.85rem; }
 
-header { position: sticky; top: 0; z-index: 20; background: rgba(18,16,25,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
 .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; text-transform: uppercase; text-decoration: none; letter-spacing: .04em; white-space: nowrap; }
 .logo span { color: var(--accent); }
 .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 4px; border: 1px solid var(--accent-strong); background: var(--accent-strong); color: #fff; font: 600 1rem var(--font-body); cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost { background: #fff; color: var(--accent); border-color: var(--accent); }
 .btn:hover { filter: brightness(1.08); }
 .nav .btn { padding: 8px 16px; font-size: .9rem; }
 
 section { padding: 64px 0; border-top: 1px solid var(--line); }
-.hero { padding: 56px 0 48px; border-top: 0; }
+.hero { padding: 56px 0 48px; border-top: 0; background: linear-gradient(180deg, var(--accent-soft), #fff 85%); }
 .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
 .hero .lead { font-size: 1.15rem; color: var(--muted); margin-top: 18px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-pic { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; max-height: 70vh; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 24px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .stats div { padding: 14px 16px; border-left: 1px solid var(--line); }
 .stats div:first-child { border-left: 0; }
-.stats b { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats b { color: var(--accent); display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .stats span { color: var(--muted); font-size: .85rem; }
 @media (max-width: 480px) { .stats { grid-template-columns: 1fr 1fr; } .stats div:nth-child(3) { border-left: 0; } .stats div:nth-child(n+3) { border-top: 1px solid var(--line); } }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
@@ -66,8 +68,8 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
 
 .head { display: grid; gap: 12px; margin-bottom: 32px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: grid; gap: 10px; align-content: start; }
-.card.hl { border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong) inset; }
+.card { background: #fff; box-shadow: 0 1px 3px rgba(60,30,110,.06); border: 1px solid var(--line); border-radius: 6px; padding: 24px; display: grid; gap: 10px; align-content: start; }
+.card.hl { border-color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent-strong) inset; background: var(--surface); }
 .card ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
 .card li { margin: 2px 0; }
 .status { justify-self: start; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 3px 9px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
@@ -77,10 +79,10 @@ section { padding: 64px 0; border-top: 1px solid var(--line); }
 .days { display: grid; gap: 0; }
 .day { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .day:first-child { padding-top: 0; }
-.day .when b { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1; text-transform: uppercase; }
+.day .when b { color: var(--accent); display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1; text-transform: uppercase; }
 .day .when span { color: var(--muted); font-size: .9rem; }
 .day .what { display: grid; gap: 8px; }
-.tag { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 3px; background: rgba(163,91,255,.15); color: var(--accent); margin-left: 6px; vertical-align: middle; }
+.tag { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: middle; }
 @media (max-width: 640px) { .day { grid-template-columns: 1fr; gap: 8px; } }
 
 /* Teilnehmer & Preis */
@@ -120,17 +122,35 @@ label.opt:has(input:checked) { border-color: var(--accent-strong); box-shadow: 0
 label.opt input { width: 20px; height: 20px; accent-color: var(--accent-strong); flex: none; margin: 0; }
 label.opt span { display: grid; }
 label.opt small { color: var(--muted); font-size: .85rem; }
-.err { color: #ff8a8a; margin: 0; }
+.err { color: #c62828; margin: 0; }
 .err[hidden] { display: none; }
 .poll { display: grid; gap: 8px; margin-top: 8px; }
 .poll[hidden] { display: none; }
-.tally { height: 6px; border-radius: 3px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; }
+.tally { height: 6px; border-radius: 3px; background: var(--accent-soft); border: 1px solid var(--line); overflow: hidden; }
 .tally i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
 @media (prefers-reduced-motion: reduce) { .tally i { transition: none; } }
 .vote { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; font: 600 .95rem var(--font-body); color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 9px 14px; cursor: pointer; }
 .vote::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--muted); border-radius: 3px; box-sizing: border-box; }
-.vote[aria-pressed="true"] { border-color: var(--accent-strong); background: rgba(132,64,240,.18); }
-.vote[aria-pressed="true"]::before { background: var(--accent-strong); border-color: var(--accent-strong); box-shadow: inset 0 0 0 2px var(--surface); }
+.vote[aria-pressed="true"] { border-color: var(--accent-strong); background: var(--accent-soft); }
+.vote[aria-pressed="true"]::before { background: var(--accent-strong); border-color: var(--accent-strong); box-shadow: inset 0 0 0 2px #fff; }
+/* Routenkarte */
+.route-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; margin-bottom: 40px; }
+@media (max-width: 820px) { .route-grid { grid-template-columns: 1fr; } }
+.mapbox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.map { width: 100%; height: auto; display: block; }
+.map .lake { fill: #cfe3f7; stroke: #a9c9ea; stroke-width: 1; }
+.map .country { font: 700 15px var(--font-display); letter-spacing: .18em; fill: #b9add3; text-anchor: middle; }
+.map .hin { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.map .back { fill: none; stroke: #b48af5; stroke-width: 3.5; stroke-dasharray: 2 9; stroke-linecap: round; stroke-linejoin: round; }
+.map .dot { fill: #fff; stroke: var(--accent); stroke-width: 3; }
+.map .dot.big { fill: var(--accent); }
+.map .city { font: 600 17px var(--font-body); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.map .city.b { font-weight: 700; font-size: 20px; }
+.map .pass { font: 600 14px var(--font-body); fill: var(--accent); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.legend { display: grid; gap: 10px; margin-top: 18px; }
+.legend div { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+.legend i { width: 34px; height: 0; border-top: 4px solid var(--accent); border-radius: 2px; flex: none; }
+.legend i.dash { border-top: 4px dotted #b48af5; }
 footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 footer a { color: var(--muted); }
@@ -144,8 +164,14 @@ footer a { color: var(--muted); }
     <div class="wrap hero-grid">
       <div>
         <div class="label">Community Ride · ab 21. Mai 2027</div>
-        <h1>Regensburg&nbsp;<em>→</em> Giro</h1>
+        <h1>Regensburg <em>→</em> Giro</h1>
         <p class="lead">Gemeinsam an den Bodensee, über die Alpen zum Giro d’Italia nach Monza, live an der Königsetappe am Mortirolo und mit dem Rad über Brenner und Innsbruck wieder heim.</p>
+        <div class="stats">
+          <div><b>589</b><span>km Hinweg</span></div>
+          <div><b>5.445</b><span>Höhenmeter</span></div>
+          <div><b>2.114</b><span>m am Splügenpass</span></div>
+          <div><b>9</b><span>Tage die ganze Runde</span></div>
+        </div>
         <div class="actions">
           <a class="btn" href="https://chat.whatsapp.com/K27oGeeaAZXHlJTvbcMQlq" target="_blank" rel="noopener">In die WhatsApp-Gruppe</a>
           <a class="btn ghost" href="#ablauf">Der Plan</a>
@@ -197,7 +223,18 @@ footer a { color: var(--muted); }
         <div class="label">Der Plan, Stand jetzt</div>
         <h2>Ablauf</h2>
       </div>
-      <p style="margin:-12px 0 28px"><a class="btn ghost" href="https://www.komoot.com/tour/2780226821?share_token=a467kPNNsEdAhb2Jq1iOPHZ9f2uAPeI0P3qssqxAHusbV1cU4b" target="_blank" rel="noopener">Hinweg auf Komoot →</a></p>
+      <div class="route-grid">
+        <div class="mapbox"><svg class="map" viewBox="0 0 640 560" role="img" aria-labelledby="mapT"><title id="mapT">Karte der Route: Regensburg, Bodensee, Splügenpass, Comer See, Monza, Mortirolo, Bozen, Brenner, Innsbruck, München, Regensburg</title><path class="lake" d="M217.1 208.3 L232.3 216.2 L252.9 229.3 L269.9 242.5 L278.9 250.4 L266.3 255.6 L246.7 246.4 L226.1 234.6 L210.9 225.4 Z"/><path class="lake" d="M250.2 425.5 L239.5 447.8 L249.3 466.3 L245.8 468.9 L235.0 451.8 L221.6 471.5 L217.1 474.2 L231.4 449.2 L244.9 428.1 Z"/><path class="lake" d="M379.9 463.6 L366.5 487.3 L348.6 507.1 L357.6 522.9 L369.2 518.9 L369.2 497.9 L381.7 467.6 Z"/><text class="country" x="280" y="79">DEUTSCHLAND</text><text class="country" x="374" y="264">ÖSTERREICH</text><text class="country" x="172" y="323">SCHWEIZ</text><text class="country" x="307" y="498">ITALIEN</text><path class="back" d="M236.8 503.1 L247.5 466.3 L245.8 430.7 L290.5 425.5 L328.9 414.9 L354.0 413.6 L394.2 400.5 L422.9 382.0 L430.0 350.4 L437.2 316.2 L426.4 280.7 L440.8 239.8 L443.4 166.1 L463.1 112.2 L489.9 51.2"/><path class="hin" d="M489.9 51.2 L429.1 83.2 L382.6 135.8 L318.2 185.9 L287.8 225.4 L273.5 243.8 L268.1 260.9 L257.4 299.1 L260.1 335.9 L251.1 361.0 L242.2 381.4 L248.4 405.7 L248.4 425.5 L237.7 450.5 L247.5 466.3 L242.2 488.7 L236.8 503.1 L229.7 518.4"/><circle class="dot big" cx="489.9" cy="51.2" r="7"/><text class="city b" x="480" y="41" text-anchor="end">Regensburg</text><circle class="dot" cx="443.4" cy="166.1" r="4.5"/><text class="city" x="452" y="171" text-anchor="start">München</text><circle class="dot" cx="273.5" cy="243.8" r="4.5"/><text class="city" x="264" y="238" text-anchor="end">Lindau</text><circle class="dot" cx="260.1" cy="335.9" r="4.5"/><text class="city" x="269" y="341" text-anchor="start">Chur</text><circle class="dot" cx="242.2" cy="381.4" r="4.5"/><text class="city" x="233" y="386" text-anchor="end">Splügenpass</text><circle class="dot big" cx="236.8" cy="503.1" r="7"/><text class="city b" x="227" y="508" text-anchor="end">Monza</text><circle class="dot" cx="229.7" cy="518.4" r="4.5"/><text class="city" x="221" y="532" text-anchor="end">Mailand</text><circle class="dot" cx="290.5" cy="425.5" r="4.5"/><text class="city" x="294" y="443" text-anchor="start">Sondrio</text><circle class="dot" cx="328.9" cy="414.9" r="4.5"/><text class="city" x="333" y="405" text-anchor="start">Mortirolo</text><circle class="dot" cx="422.9" cy="382.0" r="4.5"/><text class="city" x="432" y="396" text-anchor="start">Bozen</text><circle class="dot" cx="437.2" cy="316.2" r="4.5"/><text class="city" x="446" y="321" text-anchor="start">Brenner</text><circle class="dot" cx="426.4" cy="280.7" r="4.5"/><text class="city" x="435" y="278" text-anchor="start">Innsbruck</text><text class="pass" x="233" y="402" text-anchor="end">▲ 2.114 m · Bergwertung</text><text class="pass" x="333" y="421" text-anchor="start">Giro-Königsetappe</text></svg></div>
+        <div>
+          <h3>Die Route ungefähr</h3>
+          <p class="muted" style="margin-top:10px">Hin geht’s durchs Allgäu an den Bodensee, das Rheintal hoch nach Chur, über den Splügenpass und am Comer See entlang nach Monza. Zurück über den Mortirolo, Bozen, den Brenner, Innsbruck und München.</p>
+          <div class="legend">
+            <div><i></i>Hinweg, 589 km, steht fest</div>
+            <div><i class="dash"></i>Rückweg mit dem Rad, grob geplant</div>
+          </div>
+          <p style="margin-top:22px"><a class="btn ghost" href="https://www.komoot.com/tour/2780226821?share_token=a467kPNNsEdAhb2Jq1iOPHZ9f2uAPeI0P3qssqxAHusbV1cU4b" target="_blank" rel="noopener">Hinweg auf Komoot →</a></p>
+        </div>
+      </div>
       <div class="days">
         <div class="day">
           <div class="when"><b>Fr 21.</b><span>Regensburg → Bodensee</span></div>
@@ -205,7 +242,7 @@ footer a { color: var(--muted); }
         </div>
         <div class="day">
           <div class="when"><b>Sa 22.</b><span>Bodensee → Monza</span></div>
-          <div class="what"><h3>Über die Alpen <span class="tag">Bergwertung</span></h3><p class="muted">Durch die Schweiz und über einen Alpenpass. Wer zuerst oben ist, gewinnt einen Preis.</p></div>
+          <div class="what"><h3>Über die Alpen <span class="tag">Bergwertung</span></h3><p class="muted">Durchs Rheintal nach Chur und über den Splügenpass auf 2.114 m. Wer zuerst oben ist, gewinnt einen Preis.</p></div>
         </div>
         <div class="day">
           <div class="when"><b>So 23.</b><span>Monza</span></div>
